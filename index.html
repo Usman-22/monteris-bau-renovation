@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MONTERIS Bau & Renovation - Bauen. Renovieren. Vertrauen.</title>
+    <meta
+      name="description"
+      content="MONTERIS Bau & Renovation – saubere Ausführung, klare Planung und zuverlässige Termine in der ganzen Schweiz."
+    />
+    <link
+      rel="shortcut icon"
+      type="image/x-icon"
+      href="assets/images/fav.png"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Swiper CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .navbar-scrolled {
+        background-color: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+      }
+
+      .hero-bg-1 {
+        background-image: linear-gradient(
+            rgba(0, 0, 0, 0.5),
+            rgba(0, 0, 0, 0.5)
+          ),
+          url("assets/images/banner/01.webp");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      .hero-bg-2 {
+        background-image: linear-gradient(
+            rgba(0, 0, 0, 0.5),
+            rgba(0, 0, 0, 0.5)
+          ),
+          url("assets/images/banner/02.webp");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      .hero-bg-3 {
+        background-image: linear-gradient(
+            rgba(0, 0, 0, 0.5),
+            rgba(0, 0, 0, 0.5)
+          ),
+          url("assets/images/banner/04.webp");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      .error-message {
+        color: #ef4444;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+      }
+
+      .success-banner {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background-color: #10b981;
+        color: white;
+        padding: 1rem;
+        text-align: center;
+        z-index: 1000;
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .success-banner.show {
+        transform: translateY(0);
+      }
+
+      .service-card {
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .service-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .water-mark {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 4rem;
+        font-weight: 900;
+        color: rgba(249, 115, 22, 0.08);
+        z-index: 0;
+      }
+
+      .swiper-pagination-bullet {
+        background: white !important;
+        opacity: 0.5;
+      }
+
+      .swiper-pagination-bullet-active {
+        opacity: 1 !important;
+      }
+
+      .fun-fact-card {
+        text-align: center;
+        padding: 2rem;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .fun-fact-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .counter {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #1e293b;
+      }
+
+      .section-title {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #64748b;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: #1e293b;
+      }
+
+      .section-title.text-orange-500::after {
+        background: #f97316;
+      }
+
+      .section-title.text-white::after {
+        background: white;
+      }
+
+      /* Fix for hero section - ensure subtitle stays inline-block even with block class */
+      .section-title.block {
+        display: inline-block !important;
+      }
+    </style>
+  </head>
+  <body class="bg-white text-slate-900">
+    <!-- Success Banner -->
+    <div id="successBanner" class="success-banner">
+      <p class="font-medium">
+        Vielen Dank! Ihre Nachricht wurde erfolgreich gesendet.
+      </p>
+    </div>
+
+    <!-- Navigation -->
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-sm"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- Logo -->
+          <div class="flex-shrink-0">
+            <a href="#home" class="text-xl font-bold text-slate-900"
+              >MONTERIS Bau & Renovation</a
+            >
+          </div>
+
+          <!-- Desktop Navigation -->
+          <div class="hidden md:flex space-x-8">
+            <a
+              href="#leistungen"
+              class="text-slate-700 hover:text-slate-900 transition-colors font-medium"
+              >Leistungen</a
+            >
+            <a
+              href="#ueber-uns"
+              class="text-slate-700 hover:text-slate-900 transition-colors font-medium"
+              >Über uns</a
+            >
+            <a
+              href="#kontakt"
+              class="text-slate-700 hover:text-slate-900 transition-colors font-medium"
+              >Kontakt</a
+            >
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobileMenuBtn"
+            class="md:hidden p-2 text-slate-700 hover:text-slate-900"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                id="menuIcon"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              ></path>
+              <path
+                id="closeIcon"
+                class="hidden"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobileMenu"
+        class="hidden md:hidden bg-white border-t border-slate-200"
+      >
+        <div class="px-4 py-4 space-y-3">
+          <a
+            href="#leistungen"
+            class="block text-slate-700 hover:text-slate-900 py-2 font-medium"
+            >Leistungen</a
+          >
+          <a
+            href="#ueber-uns"
+            class="block text-slate-700 hover:text-slate-900 py-2 font-medium"
+            >Über uns</a
+          >
+          <a
+            href="#kontakt"
+            class="block text-slate-700 hover:text-slate-900 py-2 font-medium"
+            >Kontakt</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section with Swiper -->
+    <section id="home" class="relative min-h-screen pt-20">
+      <div class="swiper heroSwiper h-screen">
+        <div class="swiper-wrapper">
+          <!-- Slide 1 -->
+          <div
+            class="swiper-slide hero-bg-1 flex items-center justify-center text-white"
+          >
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              <span class="section-title text-white mb-4 block"
+                >MONTERIS Bau & Renovation</span
+              >
+              <h1
+                class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight"
+              >
+                Bauen. Renovieren. Vertrauen.
+              </h1>
+              <p
+                class="text-lg sm:text-xl md:text-2xl mb-8 text-slate-100 max-w-3xl mx-auto"
+              >
+                MONTERIS Bau & Renovation – saubere Ausführung, klare Planung
+                und zuverlässige Termine in der ganzen Schweiz.
+              </p>
+              <div
+                class="flex flex-col sm:flex-row gap-4 justify-center items-center"
+              >
+                <a
+                  href="#kontakt"
+                  class="bg-slate-900 text-white px-8 py-4 rounded-md font-medium hover:bg-slate-800 transition-colors inline-flex items-center gap-2"
+                >
+                  Offerte anfragen
+                  <i class="fas fa-arrow-right"></i>
+                </a>
+                <a
+                  href="#kontakt"
+                  class="text-white border-2 border-white px-8 py-4 rounded-md font-medium hover:bg-white/10 transition-colors"
+                >
+                  Projekt besprechen
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div
+            class="swiper-slide hero-bg-2 flex items-center justify-center text-white"
+          >
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              <span class="section-title text-white mb-4 block"
+                >Qualität & Präzision</span
+              >
+              <h1
+                class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight"
+              >
+                Professionelle Bauausführung
+              </h1>
+              <p
+                class="text-lg sm:text-xl md:text-2xl mb-8 text-slate-100 max-w-3xl mx-auto"
+              >
+                Mit jahrelanger Erfahrung und modernsten Technologien
+                realisieren wir Ihre Bauprojekte termingerecht und in höchster
+                Qualität.
+              </p>
+              <div
+                class="flex flex-col sm:flex-row gap-4 justify-center items-center"
+              >
+                <a
+                  href="#leistungen"
+                  class="bg-slate-900 text-white px-8 py-4 rounded-md font-medium hover:bg-slate-800 transition-colors inline-flex items-center gap-2"
+                >
+                  Unsere Leistungen
+                  <i class="fas fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div
+            class="swiper-slide hero-bg-3 flex items-center justify-center text-white"
+          >
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              <span class="section-title text-white mb-4 block"
+                >Schweizweit tätig</span
+              >
+              <h1
+                class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight"
+              >
+                Ihr Partner für Bau & Renovation
+              </h1>
+              <p
+                class="text-lg sm:text-xl md:text-2xl mb-8 text-slate-100 max-w-3xl mx-auto"
+              >
+                Von der Planung bis zur Übergabe – wir begleiten Sie durch Ihr
+                gesamtes Projekt mit Transparenz und Zuverlässigkeit.
+              </p>
+              <div
+                class="flex flex-col sm:flex-row gap-4 justify-center items-center"
+              >
+                <a
+                  href="#ueber-uns"
+                  class="bg-slate-900 text-white px-8 py-4 rounded-md font-medium hover:bg-slate-800 transition-colors inline-flex items-center gap-2"
+                >
+                  Mehr erfahren
+                  <i class="fas fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Pagination -->
+        <div class="swiper-pagination"></div>
+      </div>
+    </section>
+
+    <!-- Fun Facts Section -->
+    <section class="py-16 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="fun-fact-card">
+            <div class="mb-4">
+              <img
+                src="assets/images/service/01.svg"
+                alt="Projects"
+                class="w-16 h-16 mx-auto"
+              />
+            </div>
+            <h2 class="counter mb-2" data-count="500">0</h2>
+            <p class="text-slate-600 font-medium">Abgeschlossene Projekte</p>
+          </div>
+
+          <div class="fun-fact-card">
+            <div class="mb-4">
+              <img
+                src="assets/images/service/02.svg"
+                alt="Clients"
+                class="w-16 h-16 mx-auto"
+              />
+            </div>
+            <h2 class="counter mb-2" data-count="85">0</h2>
+            <p class="text-slate-600 font-medium">% Zufriedene Kunden</p>
+          </div>
+
+          <div class="fun-fact-card">
+            <div class="mb-4">
+              <img
+                src="assets/images/service/03.svg"
+                alt="Experience"
+                class="w-16 h-16 mx-auto"
+              />
+            </div>
+            <h2 class="counter mb-2" data-count="20">0</h2>
+            <p class="text-slate-600 font-medium">Jahre Erfahrung</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section with Swiper -->
+    <section id="leistungen" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <span class="section-title text-orange-500">Unsere Leistungen</span>
+          <h2
+            class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mt-4"
+          >
+            Was wir anbieten
+          </h2>
+        </div>
+
+        <div class="swiper serviceSwiper">
+          <div class="swiper-wrapper">
+            <!-- Service Card 1 -->
+            <div class="swiper-slide">
+              <div
+                class="service-card bg-white border border-slate-200 rounded-lg p-8 shadow-sm h-full relative"
+              >
+                <span class="water-mark">01</span>
+                <div class="mb-6 relative z-10">
+                  <img
+                    src="assets/images/service/04.svg"
+                    alt="Renovation"
+                    class="w-16 h-16"
+                  />
+                </div>
+                <h3
+                  class="text-2xl font-bold mb-4 text-slate-900 relative z-10"
+                >
+                  Renovation
+                </h3>
+                <p class="text-slate-600 leading-relaxed mb-6 relative z-10">
+                  Sanierungen von Wohnung, Haus und Gewerbe – effizient, sauber
+                  und mit Fokus auf Qualität.
+                </p>
+                <a
+                  href="#kontakt"
+                  class="text-slate-900 font-semibold inline-flex items-center gap-2 relative z-10 hover:gap-3 transition-all"
+                >
+                  Mehr erfahren
+                  <i class="fas fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Service Card 2 -->
+            <div class="swiper-slide">
+              <div
+                class="service-card bg-white border border-slate-200 rounded-lg p-8 shadow-sm h-full relative"
+              >
+                <span class="water-mark">02</span>
+                <div class="mb-6 relative z-10">
+                  <img
+                    src="assets/images/service/05.svg"
+                    alt="Umbau"
+                    class="w-16 h-16"
+                  />
+                </div>
+                <h3
+                  class="text-2xl font-bold mb-4 text-slate-900 relative z-10"
+                >
+                  Umbau
+                </h3>
+                <p class="text-slate-600 leading-relaxed mb-6 relative z-10">
+                  Grundriss, Küche, Bad oder Ausbau – wir setzen Umbauten
+                  präzise und termingerecht um.
+                </p>
+                <a
+                  href="#kontakt"
+                  class="text-slate-900 font-semibold inline-flex items-center gap-2 relative z-10 hover:gap-3 transition-all"
+                >
+                  Mehr erfahren
+                  <i class="fas fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Service Card 3 -->
+            <div class="swiper-slide">
+              <div
+                class="service-card bg-white border border-slate-200 rounded-lg p-8 shadow-sm h-full relative"
+              >
+                <span class="water-mark">03</span>
+                <div class="mb-6 relative z-10">
+                  <img
+                    src="assets/images/service/06.svg"
+                    alt="Projektmanagement"
+                    class="w-16 h-16"
+                  />
+                </div>
+                <h3
+                  class="text-2xl font-bold mb-4 text-slate-900 relative z-10"
+                >
+                  Projektmanagement
+                </h3>
+                <p class="text-slate-600 leading-relaxed mb-6 relative z-10">
+                  Planung, Koordination und Kontrolle – ein Ansprechpartner,
+                  klare Abläufe, volle Transparenz.
+                </p>
+                <a
+                  href="#kontakt"
+                  class="text-slate-900 font-semibold inline-flex items-center gap-2 relative z-10 hover:gap-3 transition-all"
+                >
+                  Mehr erfahren
+                  <i class="fas fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Navigation -->
+          <div
+            class="swiper-button-next !text-slate-900 !bg-white !shadow-lg !w-12 !h-12 !rounded-full after:!text-lg"
+          ></div>
+          <div
+            class="swiper-button-prev !text-slate-900 !bg-white !shadow-lg !w-12 !h-12 !rounded-full after:!text-lg"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="ueber-uns" class="py-20 bg-slate-50 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <img
+              src="assets/images/about/01.webp"
+              alt="About Us"
+              class="rounded-lg shadow-xl w-full"
+            />
+          </div>
+          <div>
+            <span class="section-title text-orange-500">Über uns</span>
+            <h2
+              class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mt-4 mb-6"
+            >
+              Ihr zuverlässiger Partner für Bau & Renovation
+            </h2>
+            <p class="text-lg text-slate-700 leading-relaxed mb-6">
+              Wir sind ein Schweizer Bau- und Renovationspartner mit Fokus auf
+              Qualität, Sicherheit und zuverlässige Ausführung. Unser Team
+              begleitet Projekte von der Idee bis zur Übergabe – mit klarer
+              Kommunikation und sauberer Arbeit auf der Baustelle.
+            </p>
+            <p class="text-lg text-slate-700 leading-relaxed mb-8">
+              Mit jahrelanger Erfahrung und einem Team aus qualifizierten
+              Fachkräften setzen wir Ihre Visionen in die Realität um.
+            </p>
+
+            <!-- Trust Bullets -->
+            <div class="space-y-4">
+              <div class="flex items-start space-x-4">
+                <div class="flex-shrink-0 mt-1">
+                  <img
+                    src="assets/images/about/icon/01.svg"
+                    alt="Transparent"
+                    class="w-8 h-8"
+                  />
+                </div>
+                <div>
+                  <h3 class="font-semibold text-slate-900 mb-1 text-lg">
+                    Transparente Offerten
+                  </h3>
+                  <p class="text-slate-600">
+                    Klare Kostenaufstellung ohne versteckte Gebühren
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-4">
+                <div class="flex-shrink-0 mt-1">
+                  <img
+                    src="assets/images/about/icon/02.svg"
+                    alt="Termintreue"
+                    class="w-8 h-8"
+                  />
+                </div>
+                <div>
+                  <h3 class="font-semibold text-slate-900 mb-1 text-lg">
+                    Termintreue & saubere Ausführung
+                  </h3>
+                  <p class="text-slate-600">
+                    Pünktliche Fertigstellung und ordentliche Baustelle
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-4">
+                <div class="flex-shrink-0 mt-1">
+                  <img
+                    src="assets/images/about/icon/03.svg"
+                    alt="Koordination"
+                    class="w-8 h-8"
+                  />
+                </div>
+                <div>
+                  <h3 class="font-semibold text-slate-900 mb-1 text-lg">
+                    Koordination aller Gewerke
+                  </h3>
+                  <p class="text-slate-600">
+                    Nahtlose Zusammenarbeit aller Handwerker
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontakt" class="py-20 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center"
+        >
+          <!-- Left Side: Get In Touch -->
+          <div class="pr-0 lg:pr-12">
+            <span class="section-title text-orange-500">Kontakt aufnehmen</span>
+            <h2
+              class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mt-4 mb-6 leading-tight"
+            >
+              Wir sind immer bereit, Ihnen zu helfen und Ihre Fragen zu
+              beantworten
+            </h2>
+            <p class="text-lg text-slate-600 leading-relaxed mb-8">
+              Unser Team steht Ihnen gerne zur Verfügung. Kontaktieren Sie uns
+              für eine unverbindliche Beratung oder ein kostenloses Angebot.
+            </p>
+
+            <!-- Contact Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <!-- Call Center Card -->
+              <div
+                class="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow"
+              >
+                <div class="mb-4">
+                  <img
+                    src="assets/images/contact/01.svg"
+                    alt="Call Center"
+                    class="w-12 h-12"
+                  />
+                </div>
+                <h5 class="font-bold text-slate-900 mb-3 text-lg">Telefon</h5>
+                <p class="text-slate-600 leading-relaxed">
+                  +41 XX XXX XX XX<br />
+                  +41 XX XXX XX XX
+                </p>
+              </div>
+
+              <!-- Office Card -->
+              <div
+                class="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow"
+              >
+                <div class="mb-4">
+                  <img
+                    src="assets/images/contact/02.svg"
+                    alt="Office"
+                    class="w-12 h-12"
+                  />
+                </div>
+                <h5 class="font-bold text-slate-900 mb-3 text-lg">Standort</h5>
+                <p class="text-slate-600 leading-relaxed">
+                  Schweiz<br />
+                  Region nach Absprache
+                </p>
+              </div>
+            </div>
+
+            <!-- Email Card (Full Width) -->
+            <div
+              class="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow mt-6"
+            >
+              <div class="mb-4">
+                <svg
+                  class="w-12 h-12 text-orange-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  ></path>
+                </svg>
+              </div>
+              <h5 class="font-bold text-slate-900 mb-3 text-lg">E-Mail</h5>
+              <p class="text-slate-600 leading-relaxed">
+                <a
+                  href="mailto:info@monteris.ch"
+                  class="hover:text-slate-900 transition-colors"
+                  >info@monteris.ch</a
+                >
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Side: Contact Form -->
+          <div class="bg-white p-8 lg:p-10 rounded-lg shadow-lg">
+            <h4 class="text-2xl font-bold text-slate-900 mb-6">
+              Lassen Sie uns sprechen
+            </h4>
+            <form id="contactForm" class="space-y-5">
+              <!-- Name and Phone Row -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Ihr Name *"
+                    required
+                    class="w-full px-4 py-3 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent"
+                  />
+                  <div id="nameError" class="error-message hidden"></div>
+                </div>
+                <div>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Telefon"
+                    class="w-full px-4 py-3 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent"
+                  />
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="E-Mail-Adresse *"
+                  required
+                  class="w-full px-4 py-3 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent"
+                />
+                <div id="emailError" class="error-message hidden"></div>
+              </div>
+
+              <!-- Message -->
+              <div>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  placeholder="Ihre Nachricht *"
+                  required
+                  class="w-full px-4 py-3 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent resize-none"
+                ></textarea>
+                <div id="messageError" class="error-message hidden"></div>
+              </div>
+
+              <!-- Submit Button -->
+              <button
+                type="submit"
+                class="w-full bg-slate-900 text-white px-8 py-4 rounded-md font-medium hover:bg-slate-800 transition-colors"
+              >
+                Nachricht senden
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h3 class="text-2xl font-bold mb-4">MONTERIS Bau & Renovation</h3>
+          <p class="text-slate-400 mb-6 max-w-2xl mx-auto">
+            Ihr zuverlässiger Partner für Bau- und Renovationsprojekte in der
+            ganzen Schweiz.
+          </p>
+          <p class="text-slate-500">
+            © <span id="currentYear"></span> MONTERIS Bau & Renovation. Alle
+            Rechte vorbehalten.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- JavaScript -->
+    <script>
+      // Set current year
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+      // Initialize Hero Swiper
+      const heroSwiper = new Swiper(".heroSwiper", {
+        slidesPerView: 1,
+        spaceBetween: 0,
+        loop: true,
+        autoplay: {
+          delay: 5000,
+          disableOnInteraction: false,
+        },
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+        effect: "fade",
+        fadeEffect: {
+          crossFade: true,
+        },
+      });
+
+      // Initialize Service Swiper
+      const serviceSwiper = new Swiper(".serviceSwiper", {
+        slidesPerView: 1,
+        spaceBetween: 30,
+        loop: true,
+        autoplay: {
+          delay: 4000,
+          disableOnInteraction: false,
+        },
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+        breakpoints: {
+          640: {
+            slidesPerView: 2,
+          },
+          1024: {
+            slidesPerView: 3,
+          },
+        },
+      });
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const menuIcon = document.getElementById("menuIcon");
+      const closeIcon = document.getElementById("closeIcon");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+        menuIcon.classList.toggle("hidden");
+        closeIcon.classList.toggle("hidden");
+      });
+
+      // Close mobile menu when clicking on a link
+      const mobileLinks = mobileMenu.querySelectorAll("a");
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          menuIcon.classList.remove("hidden");
+          closeIcon.classList.add("hidden");
+        });
+      });
+
+      // Navbar scroll effect
+      const navbar = document.getElementById("navbar");
+      let lastScroll = 0;
+
+      window.addEventListener("scroll", () => {
+        const currentScroll = window.pageYOffset;
+
+        if (currentScroll > 50) {
+          navbar.classList.add("navbar-scrolled");
+        } else {
+          navbar.classList.remove("navbar-scrolled");
+        }
+
+        lastScroll = currentScroll;
+      });
+
+      // Smooth scroll for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            const offsetTop = target.offsetTop - 80;
+            window.scrollTo({
+              top: offsetTop,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Counter Animation
+      function animateCounter(element) {
+        const target = parseInt(element.getAttribute("data-count"));
+        const duration = 2000;
+        const increment = target / (duration / 16);
+        let current = 0;
+
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            element.textContent =
+              target + (element.getAttribute("data-count") > 100 ? "+" : "%");
+            clearInterval(timer);
+          } else {
+            element.textContent =
+              Math.floor(current) +
+              (element.getAttribute("data-count") > 100 ? "+" : "%");
+          }
+        }, 16);
+      }
+
+      // Intersection Observer for counter animation
+      const observerOptions = {
+        threshold: 0.5,
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (
+            entry.isIntersecting &&
+            !entry.target.classList.contains("counted")
+          ) {
+            entry.target.classList.add("counted");
+            animateCounter(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".counter").forEach((counter) => {
+        observer.observe(counter);
+      });
+
+      // Form validation
+      const contactForm = document.getElementById("contactForm");
+      const nameInput = document.getElementById("name");
+      const emailInput = document.getElementById("email");
+      const messageInput = document.getElementById("message");
+      const nameError = document.getElementById("nameError");
+      const emailError = document.getElementById("emailError");
+      const messageError = document.getElementById("messageError");
+      const successBanner = document.getElementById("successBanner");
+
+      function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+      }
+
+      function showError(element, message) {
+        element.textContent = message;
+        element.classList.remove("hidden");
+      }
+
+      function hideError(element) {
+        element.classList.add("hidden");
+      }
+
+      function validateForm() {
+        let isValid = true;
+
+        // Validate name
+        if (nameInput.value.trim() === "") {
+          showError(nameError, "Bitte geben Sie Ihren Namen ein.");
+          isValid = false;
+        } else {
+          hideError(nameError);
+        }
+
+        // Validate email
+        if (emailInput.value.trim() === "") {
+          showError(emailError, "Bitte geben Sie Ihre E-Mail-Adresse ein.");
+          isValid = false;
+        } else if (!validateEmail(emailInput.value.trim())) {
+          showError(
+            emailError,
+            "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+          );
+          isValid = false;
+        } else {
+          hideError(emailError);
+        }
+
+        // Validate message
+        if (messageInput.value.trim() === "") {
+          showError(messageError, "Bitte geben Sie eine Nachricht ein.");
+          isValid = false;
+        } else {
+          hideError(messageError);
+        }
+
+        return isValid;
+      }
+
+      // Real-time validation
+      nameInput.addEventListener("blur", () => {
+        if (nameInput.value.trim() === "") {
+          showError(nameError, "Bitte geben Sie Ihren Namen ein.");
+        } else {
+          hideError(nameError);
+        }
+      });
+
+      emailInput.addEventListener("blur", () => {
+        if (emailInput.value.trim() === "") {
+          showError(emailError, "Bitte geben Sie Ihre E-Mail-Adresse ein.");
+        } else if (!validateEmail(emailInput.value.trim())) {
+          showError(
+            emailError,
+            "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+          );
+        } else {
+          hideError(emailError);
+        }
+      });
+
+      messageInput.addEventListener("blur", () => {
+        if (messageInput.value.trim() === "") {
+          showError(messageError, "Bitte geben Sie eine Nachricht ein.");
+        } else {
+          hideError(messageError);
+        }
+      });
+
+      // Form submission
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        if (validateForm()) {
+          // Show success banner
+          successBanner.classList.add("show");
+
+          // Reset form
+          contactForm.reset();
+
+          // Hide success banner after 5 seconds
+          setTimeout(() => {
+            successBanner.classList.remove("show");
+          }, 5000);
+
+          // Scroll to top
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
